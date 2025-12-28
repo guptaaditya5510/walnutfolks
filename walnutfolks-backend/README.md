@@ -1,4 +1,4 @@
-# WalnutFox Backend - Transaction Webhook Handler
+# WalnutFolks Backend - Transaction Webhook Handler
 
 This is a Python Flask service that handles payment transaction webhooks. When payment processors like RazorPay send us transaction notifications, we acknowledge them super fast and then process everything in the background without blocking.
 
@@ -26,7 +26,7 @@ Think of it like a restaurant: when an order comes in, the waiter immediately sa
 The code follows a clean separation pattern:
 
 ```
-walnutfox-backend/
+WalnutFolks-backend/
 ├── app.py                          # Entry point - starts the Flask server
 ├── requirements.txt                # All Python packages needed
 ├── database/
@@ -55,7 +55,7 @@ walnutfox-backend/
 
 1. **Get into the project folder**
    ```bash
-   cd walnutfox-backend
+   cd WalnutFolks-backend
    ```
 
 2. **Create a virtual environment** (keeps dependencies clean)
@@ -79,12 +79,12 @@ walnutfox-backend/
    
    For local MongoDB:
    ```
-   MONGODB_CONNECTION_URL=mongodb://localhost:27017/walnutfox
+   MONGODB_CONNECTION_URL=mongodb://localhost:27017/walnutfolks
    ```
    
    For MongoDB Atlas (cloud):
    ```
-   MONGODB_CONNECTION_URL=mongodb+srv://username:password@cluster.mongodb.net/walnutfox
+   MONGODB_CONNECTION_URL=mongodb+srv://username:password@cluster.mongodb.net/walnutfolks
    ```
 
 5. **Fire it up**
@@ -281,7 +281,7 @@ This runs 4 worker processes and handles requests more efficiently.
 
 Make sure your `.env` file has the production MongoDB connection string:
 ```
-MONGODB_CONNECTION_URL=mongodb+srv://user:pass@cluster.mongodb.net/walnutfox
+MONGODB_CONNECTION_URL=mongodb+srv://user:pass@cluster.mongodb.net/walnutfolks
 PORT=5000
 ```
 

@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Test script for WalnutFox Transaction Webhook Service
+# Test script for WalnutFolks Transaction Webhook Service
 BASE_URL="http://localhost:5000"
 
-echo "🧪 Testing WalnutFox Transaction Webhook Service"
+echo "🧪 Testing WalnutFolks Transaction Webhook Service"
 echo "=================================================="
 echo ""
 

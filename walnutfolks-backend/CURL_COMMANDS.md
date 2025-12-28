@@ -1,4 +1,4 @@
-# Testing Guide - cURL Commands for WalnutFox Backend
+# Testing Guide - cURL Commands for WalnutFolks Backend
 
 Quick reference for testing all endpoints using cURL. Copy and paste these commands to test the service.
 
@@ -299,7 +299,7 @@ Here's a full test script you can save and run:
 
 BASE="http://127.0.0.1:5000"
 
-echo "=== Testing WalnutFox Backend ==="
+echo "=== Testing WalnutFolks Backend ==="
 echo ""
 
 echo "1. Health check..."

@@ -38,9 +38,9 @@ def get_mongodb_connection():
             if db_name:
                 print(f'Database name: {db_name}')
             else:
-                db_name = 'walnutfox'
+                db_name = 'walnutfolks'
         else:
-            db_name = 'walnutfox'
+            db_name = 'walnutfolks'
         
         db = client[db_name]
         

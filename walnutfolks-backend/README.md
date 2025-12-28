@@ -2,6 +2,12 @@
 
 This is a Python Flask service that handles payment transaction webhooks. When payment processors like RazorPay send us transaction notifications, we acknowledge them super fast and then process everything in the background without blocking.
 
+## 🌐 Live Deployment
+
+**Deployed URL:** https://walnutfolks-1924.onrender.com
+
+> ⚠️ **Note:** This is deployed on Render's free tier. The first request after inactivity can take up to a minute to respond (cold start). Subsequent requests will be much faster!
+
 ## What This Does
 
 Think of it like a restaurant: when an order comes in, the waiter immediately says "got it!" (that's the 202 response), then the kitchen starts cooking (that's the background processing). The customer doesn't wait around - they get instant confirmation.
@@ -106,9 +112,14 @@ WalnutFolks-backend/
 
 Quick health check to see if the service is up.
 
-**Example:**
+**Example (Local):**
 ```bash
 curl http://127.0.0.1:5000/
+```
+
+**Example (Deployed):**
+```bash
+curl https://walnutfolks-1924.onrender.com/
 ```
 
 **Response:**
@@ -150,9 +161,14 @@ This is where payment processors send us transaction data. We respond immediatel
 
 Check the status of any transaction by its ID.
 
-**Example:**
+**Example (Local):**
 ```bash
 curl http://127.0.0.1:5000/v1/transactions/txn_abc123def456
+```
+
+**Example (Deployed):**
+```bash
+curl https://walnutfolks-1924.onrender.com/v1/transactions/txn_abc123def456
 ```
 
 **Response:**
@@ -177,6 +193,7 @@ curl http://127.0.0.1:5000/v1/transactions/txn_abc123def456
 
 ### Basic Flow Test
 
+**Using Local Server:**
 1. Send a webhook:
 ```bash
 curl -X POST http://127.0.0.1:5000/v1/webhooks/transactions \
@@ -199,6 +216,33 @@ curl http://127.0.0.1:5000/v1/transactions/txn_demo_001
 ```bash
 sleep 32
 curl http://127.0.0.1:5000/v1/transactions/txn_demo_001
+```
+
+**Using Deployed Server:**
+> ⚠️ **Note:** First request may take up to a minute due to free tier cold start.
+
+1. Send a webhook:
+```bash
+curl -X POST https://walnutfolks-1924.onrender.com/v1/webhooks/transactions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transaction_id": "txn_demo_001",
+    "source_account": "acc_sender_123",
+    "destination_account": "acc_receiver_456",
+    "amount": 2500,
+    "currency": "USD"
+  }'
+```
+
+2. Check status immediately (should be PROCESSING):
+```bash
+curl https://walnutfolks-1924.onrender.com/v1/transactions/txn_demo_001
+```
+
+3. Wait 32 seconds, then check again (should be PROCESSED):
+```bash
+sleep 32
+curl https://walnutfolks-1924.onrender.com/v1/transactions/txn_demo_001
 ```
 
 ### Test Duplicate Handling
@@ -288,9 +332,9 @@ PORT=5000
 ### Deployment Options
 
 This can be deployed to:
+- **Render** - Free tier available, easy MongoDB integration (✅ Currently deployed here: https://walnutfolks-1924.onrender.com)
 - **Heroku** - Easy deployment with git push
 - **Railway** - Simple setup, good free tier
-- **Render** - Free tier available, easy MongoDB integration
 - **AWS Elastic Beanstalk** - More control, scalable
 - **Google Cloud Run** - Serverless, pay per request
 - **DigitalOcean App Platform** - Simple and straightforward

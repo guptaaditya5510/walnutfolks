@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "aditya-projects-6f9a8"
+  },
+   "targets": {
+    "aditya-projects-6f9a8": {
+      "hosting": {
+        "development": [
+          "walnutfolks-frontend"
+        ]
+      }
+    }
+  }
+}
